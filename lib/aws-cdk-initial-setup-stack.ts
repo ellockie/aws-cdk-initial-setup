@@ -1,5 +1,6 @@
 import { Stack, StackProps } from "aws-cdk-lib";
 import { aws_budgets as budgets } from "aws-cdk-lib";
+import { aws_iam as iam } from "aws-cdk-lib";
 import { aws_sns as sns } from "aws-cdk-lib";
 import { aws_sns_subscriptions as subscriptions } from "aws-cdk-lib";
 import { Construct } from "constructs";
@@ -36,10 +37,10 @@ export class AwsBudgetAlarmsStack extends Stack {
 
     if (alertEmailAddress === "your-email@example.com") {
       console.warn(
-        "⚠️  WARNING: Using default email address. Please set ALERT_EMAIL_ADDRESS environment variable."
+        "⚠️  WARNING: Using default email address. Please set ALERT_EMAIL_ADDRESS environment variable.",
       );
       throw new Error(
-        "ALERT_EMAIL_ADDRESS environment variable not set. Deployment aborted."
+        "ALERT_EMAIL_ADDRESS environment variable not set. Deployment aborted.",
       );
     }
 
@@ -49,10 +50,21 @@ export class AwsBudgetAlarmsStack extends Stack {
       displayName: "AWS Budget Alerts",
     });
 
+    // Allow the AWS Budgets service to publish alerts to this topic.
+    budgetTopic.addToResourcePolicy(
+      new iam.PolicyStatement({
+        sid: "AllowBudgetsToPublish",
+        effect: iam.Effect.ALLOW,
+        principals: [new iam.ServicePrincipal("budgets.amazonaws.com")],
+        actions: ["sns:Publish"],
+        resources: [budgetTopic.topicArn],
+      }),
+    );
+
     // --- 2. Create an Email Subscription ---
     // You only need one subscription for the topic.
     budgetTopic.addSubscription(
-      new subscriptions.EmailSubscription(alertEmailAddress)
+      new subscriptions.EmailSubscription(alertEmailAddress),
     );
 
     // --- 3. Generate the 16 Alarm Thresholds ---
