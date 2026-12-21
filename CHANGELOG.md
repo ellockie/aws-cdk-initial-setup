@@ -5,6 +5,11 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-21
+
+### Security
+- Upgrade `jest` to 30.x, `ts-jest` and `@types/jest`, and override `glob` and `minimatch` to patched versions, clearing the remaining moderate Dependabot alerts (`npm audit` reports 0 vulnerabilities).
+
 ## [0.1.1] - 2026-12-21
 
 ### Security
