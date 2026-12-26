@@ -1,0 +1,28 @@
+# .project_config.yml, read by project_menu.ps1 / project_menu.sh
+# Aliases: .m (menu) | .m1 (run) | .m2 (setup) | .m3 (how-to-run / activate) | .mi (init / re-init)
+# Schema: AGENTS.md next to project_menu.ps1 (Dropbox/___Projects/___Project_menu).
+#
+# Created blank by Project_launcher: fill in how this project runs, then press F5 in the launcher.
+# Until run_command (or another run setting below) is set, the launcher reports it as a config error.
+project:
+  project_name: "Aws cdk initial setup"
+  vename: "aws-cdk-initial-setup"         # environment name: names the python venv under $VIRTUAL_ENV_DIR
+  config_version: 4
+  project_version: "0.1.2"
+  env_manager: "none"      # venv | uv | poetry | pnpm | npm | yarn | none
+  platforms_supported: ""  # subset of: PC, Linux, Mac. Empty = any.
+
+  run_command: ""          # TODO: the command that starts this project, e.g. "docker compose up"
+  # setup_command: ""
+
+  # --- env_manager: venv | uv | poetry (use run_command, or entrypoint / module) ---
+  # python_version: "3.12.6"
+  # entrypoint: "main.py"
+  # default_args: ""
+
+  # --- env_manager: pnpm | npm | yarn (use run_script instead of run_command) ---
+  # run_script: "dev"
+
+  # Web app: opens http://localhost:<fe_port>, then runs run_command.
+  # fe_port: 3000
+  # stop_command: ""        # default: stop whatever listens on fe_port
