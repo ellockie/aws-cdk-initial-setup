@@ -5,7 +5,7 @@
 # Created blank by Project_launcher: fill in how this project runs, then press F5 in the launcher.
 # Until run_command (or another run setting below) is set, the launcher reports it as a config error.
 project:
-  project_name: "Aws cdk initial setup"
+  project_name: "AWS CDK Initial Setup"
   vename: "aws-cdk-initial-setup"         # environment name: names the python venv under $VIRTUAL_ENV_DIR
   config_version: 4
   project_version: "0.1.2"
